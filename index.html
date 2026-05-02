@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUXE NOIR — Premium Fashion & Lifestyle</title>
+<meta name="description" content="Discover curated luxury fashion, accessories, and lifestyle essentials at LUXE NOIR.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!-- Toast Container -->
+<div id="toast-container"></div>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="#home" class="logo">LUXE <span>NOIR</span></a>
+    <div class="nav-search" id="nav-search-bar">
+      <i class="fas fa-search"></i>
+      <input type="text" id="nav-search-input" placeholder="Search products...">
+    </div>
+    <div class="nav-icons">
+      <button class="nav-icon-btn" id="search-toggle-btn" title="Search"><i class="fas fa-search"></i></button>
+      <button class="nav-icon-btn" onclick="navigateTo('wishlist')" title="Wishlist"><i class="fas fa-heart"></i><span class="badge" id="wishlist-badge">0</span></button>
+      <button class="nav-icon-btn" id="cart-toggle-btn" title="Cart"><i class="fas fa-shopping-bag"></i><span class="badge" id="cart-badge">0</span></button>
+      <button class="nav-icon-btn" id="user-btn" title="Account"><i class="fas fa-user"></i><span id="user-name-nav"></span></button>
+    </div>
+    <button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#home" onclick="closeMobile()">Home</a>
+    <a href="#shop" onclick="closeMobile()">Shop</a>
+    <a href="#wishlist" onclick="closeMobile()">Wishlist</a>
+    <a href="#account" onclick="closeMobile()">Account</a>
+  </div>
+</nav>
+
+<!-- Cart Drawer -->
+<div class="cart-overlay" id="cart-overlay"></div>
+<div class="cart-drawer" id="cart-drawer">
+  <div class="cart-drawer-header">
+    <h2>Shopping Bag</h2>
+    <button class="close-cart" id="close-cart"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="cart-drawer-body" id="cart-drawer-body"></div>
+  <div class="cart-drawer-footer" id="cart-drawer-footer"></div>
+</div>
+
+<!-- Pages Container -->
+<main id="app">
+  <!-- HOME -->
+  <section class="page" id="page-home">
+    <div class="hero">
+      <div class="hero-content">
+        <p class="hero-sub">New Collection 2026</p>
+        <h1 class="hero-title">Define Your<br><span>Signature Style</span></h1>
+        <p class="hero-desc">Curated luxury fashion & lifestyle essentials for the modern connoisseur.</p>
+        <button class="btn-primary" onclick="navigateTo('shop')">Shop Now <i class="fas fa-arrow-right"></i></button>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600&h=700&fit=crop" alt="Fashion">
+        </div>
+      </div>
+    </div>
+
+    <div class="section categories-section">
+      <h2 class="section-title">Shop by Category</h2>
+      <div class="categories-grid" id="categories-grid"></div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <h2 class="section-title">Bestsellers</h2>
+        <a href="#shop" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="products-grid" id="bestsellers-grid"></div>
+    </div>
+
+    <div class="promo-banner">
+      <div class="promo-content">
+        <p class="promo-tag">Limited Time Offer</p>
+        <h2>Get 10% Off Your First Order</h2>
+        <p>Use code <strong>SAVE10</strong> at checkout</p>
+        <div class="countdown" id="countdown"></div>
+        <button class="btn-primary" onclick="navigateTo('shop')">Shop the Sale</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <h2 class="section-title">New Arrivals</h2>
+        <a href="#shop" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="products-grid" id="newarrivals-grid"></div>
+    </div>
+
+    <div class="section testimonials-section">
+      <h2 class="section-title">What Our Customers Say</h2>
+      <div class="testimonials-grid" id="testimonials-grid"></div>
+    </div>
+
+    <footer class="footer">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3 class="logo">LUXE <span>NOIR</span></h3>
+          <p>Premium fashion & lifestyle destination. Curating the finest pieces for the modern individual.</p>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-pinterest"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <a href="#home">Home</a><a href="#shop">Shop</a><a href="#wishlist">Wishlist</a><a href="#account">Account</a>
+        </div>
+        <div class="footer-col">
+          <h4>Customer Care</h4>
+          <a href="#">Shipping Policy</a><a href="#">Returns & Exchanges</a><a href="#">FAQ</a><a href="#">Contact Us</a>
+        </div>
+        <div class="footer-col">
+          <h4>Newsletter</h4>
+          <p>Subscribe for exclusive offers and updates.</p>
+          <div class="newsletter-form">
+            <input type="email" placeholder="Your email" id="newsletter-email">
+            <button onclick="subscribeNewsletter()"><i class="fas fa-paper-plane"></i></button>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom"><p>&copy; 2026 LUXE NOIR. All rights reserved.</p></div>
+    </footer>
+  </section>
+
+  <!-- SHOP -->
+  <section class="page" id="page-shop">
+    <div class="shop-layout">
+      <aside class="shop-sidebar" id="shop-sidebar">
+        <button class="filter-close" id="filter-close"><i class="fas fa-times"></i></button>
+        <h3>Filters</h3>
+        <div class="filter-group">
+          <h4>Category</h4>
+          <div id="filter-categories"></div>
+        </div>
+        <div class="filter-group">
+          <h4>Price Range</h4>
+          <input type="range" id="price-slider" min="0" max="500" value="500">
+          <div class="price-labels"><span>$0</span><span id="price-max-label">$500</span></div>
+        </div>
+        <div class="filter-group">
+          <h4>Rating</h4>
+          <div id="filter-ratings"></div>
+        </div>
+        <button class="btn-secondary" onclick="clearFilters()">Clear All Filters</button>
+      </aside>
+      <div class="shop-main">
+        <div class="shop-toolbar">
+          <button class="filter-toggle" id="filter-toggle"><i class="fas fa-sliders-h"></i> Filters</button>
+          <div class="shop-search">
+            <i class="fas fa-search"></i>
+            <input type="text" id="shop-search-input" placeholder="Search products...">
+          </div>
+          <select id="sort-select">
+            <option value="popular">Popular</option>
+            <option value="newest">Newest</option>
+            <option value="price-low">Price: Low → High</option>
+            <option value="price-high">Price: High → Low</option>
+            <option value="rating">Top Rated</option>
+          </select>
+        </div>
+        <div class="products-grid" id="shop-products-grid"></div>
+        <div class="load-more-wrap"><button class="btn-secondary" id="load-more-btn" onclick="loadMore()">Load More</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCT DETAIL -->
+  <section class="page" id="page-product">
+    <div class="product-detail" id="product-detail"></div>
+  </section>
+
+  <!-- WISHLIST -->
+  <section class="page" id="page-wishlist">
+    <div class="page-container">
+      <h1 class="page-title">My Wishlist</h1>
+      <div id="wishlist-content"></div>
+    </div>
+  </section>
+
+  <!-- CHECKOUT -->
+  <section class="page" id="page-checkout">
+    <div class="page-container">
+      <h1 class="page-title">Checkout</h1>
+      <div class="checkout-steps" id="checkout-steps"></div>
+      <div id="checkout-content"></div>
+    </div>
+  </section>
+
+  <!-- ACCOUNT -->
+  <section class="page" id="page-account">
+    <div class="page-container">
+      <div id="account-content"></div>
+    </div>
+  </section>
+
+  <!-- ORDER SUCCESS -->
+  <section class="page" id="page-order-success">
+    <div class="page-container">
+      <div class="order-success" id="order-success-content"></div>
+    </div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
